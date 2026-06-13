@@ -6,9 +6,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
 
 COPY pyproject.toml .
-RUN pip install --no-cache-dir django djangorestframework django-cors-headers gunicorn
+RUN pip install --no-cache-dir django djangorestframework django-cors-headers gunicorn whitenoise
 
 COPY . .
+
+RUN python manage.py collectstatic --noinput
 
 EXPOSE 8000
 
