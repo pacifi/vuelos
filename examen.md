@@ -40,7 +40,7 @@ Evaluación todo o nada por ítem: **1 punto si el objetivo está logrado, 0 si 
 | N° | Criterio | Punto |
 |----|----------|-------|
 | 9 | Formulario de búsqueda (documento + número de vuelo) consume `GET /api/reservas/buscar/` | 1 |
-| 10 | Manejo correcto del caso "no encontrado" (404) mostrando mensaje al usuario | 1 |
+| 10 | Manejo correcto del caso "no encontrado" (404) mostrando mensaje al usuario, y en caso de encontrarla, mostrar la fecha del vuelo resaltada con una alerta visual indicando cuántos días faltan para volar | 1 |
 
 **Subtotal implementación: ____ / 10**
 
