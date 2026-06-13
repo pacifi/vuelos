@@ -93,3 +93,7 @@ class ReservaWriteSerializer(serializers.Serializer):
 
     def to_representation(self, instance):
         return ReservaReadSerializer(instance).data
+
+class ReservaBuscarSerializer(serializers.Serializer):
+    documento = serializers.CharField(max_length=20)
+    numero_vuelo = serializers.CharField(max_length=10)

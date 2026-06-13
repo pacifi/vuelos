@@ -1,0 +1,65 @@
+
+### 1. Listar vuelos (orden por defecto: numero)
+GET https://vuelos-api.multicomp.pe/api/vuelos/
+
+### 1b. Listar vuelos ordenados por numero
+GET https://vuelos-api.multicomp.pe/api/vuelos/?order=numero
+
+### 1c. Listar vuelos ordenados por fecha
+GET https://vuelos-api.multicomp.pe/api/vuelos/?order=fecha
+
+### 2. Listar equipajes
+GET https://vuelos-api.multicomp.pe/api/equipajes/
+
+
+### 3. Listar reservas
+GET https://vuelos-api.multicomp.pe/api/reservas/
+
+### 4. Crear reserva (payload anidado)
+POST http://localhost:8000/api/reservas/
+Content-Type: application/json
+
+{
+  "vuelo": 1,
+  "pasajeros": [
+    {
+      "nombre": "Juan Perez",
+      "documento": "12345678",
+      "equipaje": [
+        { "equipaje": 1, "cantidad": 1 }
+      ]
+    },
+    {
+      "nombre": "Maria Lopez",
+      "documento": "87654321",
+      "equipaje": [
+        { "equipaje": 3, "cantidad": 1 },
+        { "equipaje": 1, "cantidad": 1 }
+      ]
+    }
+  ]
+}
+
+### 5. Buscar reserva (GET) - encontrado
+GET https://vuelos-api.multicomp.pe/api/reservas/buscar/?documento=12345678&numero_vuelo=LA2034
+
+### 5b. Buscar reserva (GET) - no encontrado (404)
+GET https://vuelos-api.multicomp.pe/api/reservas/buscar/?documento=00000000&numero_vuelo=LA9999
+
+### 6. Buscar reserva (POST) - encontrado
+POST http://localhost:8000/api/reservas/buscar-post/
+Content-Type: application/json
+
+{
+  "documento": "12345678",
+  "numero_vuelo": "LA2034"
+}
+
+### 6b. Buscar reserva (POST) - no encontrado (404)
+POST https://vuelos-api.multicomp.pe/api/reservas/buscar-post/
+Content-Type: application/json
+
+{
+  "documento": "00000000",
+  "numero_vuelo": "LA9999"
+}
