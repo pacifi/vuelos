@@ -1,0 +1,137 @@
+[
+  {
+    "model": "reserva.vuelo",
+    "pk": 1,
+    "fields": {
+      "numero": "LA2034",
+      "origen": "Lima",
+      "destino": "Juliaca",
+      "fecha_salida": "2026-07-10T08:00:00Z",
+      "fecha_llegada": "2026-07-10T09:30:00Z",
+      "precio": "250.00"
+    }
+  },
+  {
+    "model": "reserva.vuelo",
+    "pk": 2,
+    "fields": {
+      "numero": "LA2156",
+      "origen": "Lima",
+      "destino": "Arequipa",
+      "fecha_salida": "2026-07-11T14:00:00Z",
+      "fecha_llegada": "2026-07-11T15:20:00Z",
+      "precio": "180.00"
+    }
+  },
+  {
+    "model": "reserva.vuelo",
+    "pk": 3,
+    "fields": {
+      "numero": "LA1980",
+      "origen": "Cusco",
+      "destino": "Lima",
+      "fecha_salida": "2026-07-09T06:30:00Z",
+      "fecha_llegada": "2026-07-09T08:00:00Z",
+      "precio": "210.00"
+    }
+  },
+  {
+    "model": "reserva.vuelo",
+    "pk": 4,
+    "fields": {
+      "numero": "LA1745",
+      "origen": "Lima",
+      "destino": "Tacna",
+      "fecha_salida": "2026-07-12T07:15:00Z",
+      "fecha_llegada": "2026-07-12T08:50:00Z",
+      "precio": "195.00"
+    }
+  },
+  {
+    "model": "reserva.vuelo",
+    "pk": 5,
+    "fields": {
+      "numero": "LA2310",
+      "origen": "Arequipa",
+      "destino": "Cusco",
+      "fecha_salida": "2026-07-13T10:00:00Z",
+      "fecha_llegada": "2026-07-13T11:00:00Z",
+      "precio": "150.00"
+    }
+  },
+  {
+    "model": "reserva.vuelo",
+    "pk": 6,
+    "fields": {
+      "numero": "LA1623",
+      "origen": "Lima",
+      "destino": "Iquitos",
+      "fecha_salida": "2026-07-14T09:00:00Z",
+      "fecha_llegada": "2026-07-14T11:00:00Z",
+      "precio": "320.00"
+    }
+  },
+  {
+    "model": "reserva.vuelo",
+    "pk": 7,
+    "fields": {
+      "numero": "LA2487",
+      "origen": "Juliaca",
+      "destino": "Lima",
+      "fecha_salida": "2026-07-15T16:30:00Z",
+      "fecha_llegada": "2026-07-15T18:00:00Z",
+      "precio": "260.00"
+    }
+  },
+  {
+    "model": "reserva.vuelo",
+    "pk": 8,
+    "fields": {
+      "numero": "LA1890",
+      "origen": "Lima",
+      "destino": "Trujillo",
+      "fecha_salida": "2026-07-16T05:45:00Z",
+      "fecha_llegada": "2026-07-16T06:55:00Z",
+      "precio": "140.00"
+    }
+  },
+  {
+    "model": "reserva.vuelo",
+    "pk": 9,
+    "fields": {
+      "numero": "LA2255",
+      "origen": "Tacna",
+      "destino": "Lima",
+      "fecha_salida": "2026-07-17T19:00:00Z",
+      "fecha_llegada": "2026-07-17T20:35:00Z",
+      "precio": "200.00"
+    }
+  },
+  {
+    "model": "reserva.vuelo",
+    "pk": 10,
+    "fields": {
+      "numero": "LA1567",
+      "origen": "Lima",
+      "destino": "Piura",
+      "fecha_salida": "2026-07-18T12:20:00Z",
+      "fecha_llegada": "2026-07-18T13:45:00Z",
+      "precio": "175.00"
+    }
+  },
+  {
+    "model": "reserva.equipaje",
+    "pk": 1,
+    "fields": { "tamano": "Maleta 23kg", "costo": "45.00" }
+  },
+  {
+    "model": "reserva.equipaje",
+    "pk": 2,
+    "fields": { "tamano": "Maleta 10kg (mano)", "costo": "0.00" }
+  },
+  {
+    "model": "reserva.equipaje",
+    "pk": 3,
+    "fields": { "tamano": "Maleta 32kg", "costo": "80.00" }
+  }
+]
