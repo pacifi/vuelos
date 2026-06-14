@@ -36,8 +36,8 @@ GET /api/vuelos/?order=numero
     "numero": "LA2034",
     "origen": "Lima",
     "destino": "Juliaca",
-    "fecha_salida": "2026-07-10T08:00:00Z",
-    "fecha_llegada": "2026-07-10T09:30:00Z",
+    "fecha_salida": "2026-11-02T08:00:00Z",
+    "fecha_llegada": "2026-11-02T09:30:00Z",
     "precio": "250.00"
   }
 ]
@@ -67,7 +67,7 @@ Devuelve el catálogo de tamaños de equipaje disponibles y su costo.
 
 `GET /api/reservas/`
 
-Devuelve todas las reservas registradas, con su vuelo, pasajeros y equipaje (boleta expandida).
+Devuelve todas las reservas registradas con su vuelo, pasajeros y equipaje (boleta expandida).
 
 ### Respuesta 200
 
@@ -80,8 +80,8 @@ Devuelve todas las reservas registradas, con su vuelo, pasajeros y equipaje (bol
       "numero": "LA2034",
       "origen": "Lima",
       "destino": "Juliaca",
-      "fecha_salida": "2026-07-10T08:00:00Z",
-      "fecha_llegada": "2026-07-10T09:30:00Z",
+      "fecha_salida": "2026-11-02T08:00:00Z",
+      "fecha_llegada": "2026-11-02T09:30:00Z",
       "precio": "250.00"
     },
     "total": "545.00",
@@ -94,25 +94,6 @@ Devuelve todas las reservas registradas, con su vuelo, pasajeros y equipaje (bol
         "equipaje": [
           {
             "id": 1,
-            "equipaje": { "id": 1, "tamano": "Maleta 23kg", "costo": "45.00" },
-            "cantidad": 1,
-            "subtotal": "45.00"
-          }
-        ]
-      },
-      {
-        "id": 2,
-        "nombre": "Maria Lopez",
-        "documento": "87654321",
-        "equipaje": [
-          {
-            "id": 2,
-            "equipaje": { "id": 3, "tamano": "Maleta 32kg", "costo": "80.00" },
-            "cantidad": 1,
-            "subtotal": "80.00"
-          },
-          {
-            "id": 3,
             "equipaje": { "id": 1, "tamano": "Maleta 23kg", "costo": "45.00" },
             "cantidad": 1,
             "subtotal": "45.00"
@@ -169,19 +150,17 @@ Content-Type: application/json
 
 ### Campos
 
-| Campo                              | Tipo    | Requerido            | Descripción                                       |
-|-------------------------------------|---------|------------------------|----------------------------------------------------|
-| `vuelo`                            | integer | sí                     | ID del vuelo (de `/api/vuelos/`)                   |
-| `pasajeros`                        | array   | sí, mín. 1             | Lista de pasajeros                                 |
-| `pasajeros[].nombre`               | string  | sí                     | Nombre completo del pasajero                       |
-| `pasajeros[].documento`            | string  | sí                     | Documento de identidad                             |
-| `pasajeros[].equipaje`             | array   | no                     | Lista de equipaje del pasajero (puede ir vacío)    |
-| `pasajeros[].equipaje[].equipaje`  | integer | sí (si hay equipaje)   | ID del tipo de equipaje (de `/api/equipajes/`)     |
-| `pasajeros[].equipaje[].cantidad`  | integer | sí (si hay equipaje)   | Cantidad de ese tipo de equipaje (mín. 1)          |
+| Campo                              | Tipo    | Requerido          | Descripción                                    |
+|-------------------------------------|---------|--------------------|------------------------------------------------|
+| `vuelo`                            | integer | sí                 | ID del vuelo (de `/api/vuelos/`)               |
+| `pasajeros`                        | array   | sí, mín. 1         | Lista de pasajeros                             |
+| `pasajeros[].nombre`               | string  | sí                 | Nombre completo del pasajero                   |
+| `pasajeros[].documento`            | string  | sí                 | Documento de identidad                         |
+| `pasajeros[].equipaje`             | array   | no                 | Lista de equipaje (puede ir vacío)             |
+| `pasajeros[].equipaje[].equipaje`  | integer | sí (si hay equip.) | ID del tipo de equipaje (de `/api/equipajes/`) |
+| `pasajeros[].equipaje[].cantidad`  | integer | sí (si hay equip.) | Cantidad de ese tipo de equipaje (mín. 1)      |
 
 ### Respuesta 201
-
-Devuelve la reserva creada con el mismo formato expandido del punto 3 (boleta), incluyendo `total` calculado.
 
 ```json
 {
@@ -191,8 +170,8 @@ Devuelve la reserva creada con el mismo formato expandido del punto 3 (boleta), 
     "numero": "LA2034",
     "origen": "Lima",
     "destino": "Juliaca",
-    "fecha_salida": "2026-07-10T08:00:00Z",
-    "fecha_llegada": "2026-07-10T09:30:00Z",
+    "fecha_salida": "2026-11-02T08:00:00Z",
+    "fecha_llegada": "2026-11-02T09:30:00Z",
     "precio": "250.00"
   },
   "total": "670.00",
@@ -244,18 +223,18 @@ Total = 500 + 170 = 670
 
 ---
 
-## 5. Buscar Reserva
+## 5. Buscar Reserva (GET)
 
 `GET /api/reservas/buscar/`
 
-Busca una reserva a partir del documento de uno de sus pasajeros y el número de vuelo. Devuelve la reserva completa (boleta expandida, mismo formato del punto 3).
+Busca una reserva a partir del documento de uno de sus pasajeros y el número de vuelo.
 
 ### Query params (obligatorios)
 
-| Parámetro      | Tipo   | Descripción                                  |
-|----------------|--------|-----------------------------------------------|
-| `documento`    | string | Documento de identidad de cualquier pasajero de la reserva |
-| `numero_vuelo` | string | Número de vuelo (campo `numero` de `/api/vuelos/`) |
+| Parámetro      | Tipo   | Descripción                                             |
+|----------------|--------|---------------------------------------------------------|
+| `documento`    | string | Documento de identidad de cualquier pasajero            |
+| `numero_vuelo` | string | Número de vuelo (campo `numero` de `/api/vuelos/`)      |
 
 ### Ejemplo
 
@@ -265,60 +244,51 @@ GET /api/reservas/buscar/?documento=12345678&numero_vuelo=LA2034
 
 ### Respuesta 200
 
-```json
-{
-  "id": 5,
-  "vuelo": {
-    "id": 1,
-    "numero": "LA2034",
-    "origen": "Lima",
-    "destino": "Juliaca",
-    "fecha_salida": "2026-07-10T08:00:00Z",
-    "fecha_llegada": "2026-07-10T09:30:00Z",
-    "precio": "250.00"
-  },
-  "total": "670.00",
-  "creado": "2026-06-12T15:30:00Z",
-  "pasajeros": [
-    {
-      "id": 9,
-      "nombre": "Juan Perez",
-      "documento": "12345678",
-      "equipaje": [
-        {
-          "id": 10,
-          "equipaje": { "id": 1, "tamano": "Maleta 23kg", "costo": "45.00" },
-          "cantidad": 1,
-          "subtotal": "45.00"
-        }
-      ]
-    },
-    {
-      "id": 10,
-      "nombre": "Maria Lopez",
-      "documento": "87654321",
-      "equipaje": [
-        {
-          "id": 11,
-          "equipaje": { "id": 3, "tamano": "Maleta 32kg", "costo": "80.00" },
-          "cantidad": 1,
-          "subtotal": "80.00"
-        },
-        {
-          "id": 12,
-          "equipaje": { "id": 1, "tamano": "Maleta 23kg", "costo": "45.00" },
-          "cantidad": 1,
-          "subtotal": "45.00"
-        }
-      ]
-    }
-  ]
-}
-```
+Devuelve la reserva más reciente que coincida (mismo formato expandido del punto 3).
 
 ### Respuesta 404 (no encontrado)
 
-Si no existe ninguna reserva que coincida con `documento` + `numero_vuelo`:
+```json
+{
+  "detail": "No se encontró la reserva"
+}
+```
+
+---
+
+## 6. Buscar Reserva (POST)
+
+`POST /api/reservas/buscar-post/`
+
+Misma búsqueda que el punto 5, pero recibiendo los parámetros en el body en lugar de la query string.
+
+### Headers
+
+```
+Content-Type: application/json
+```
+
+### Body (request)
+
+```json
+{
+  "documento": "12345678",
+  "numero_vuelo": "LA2034"
+}
+```
+
+### Campos
+
+| Campo          | Tipo   | Requerido | Descripción                                        |
+|----------------|--------|-----------|-----------------------------------------------------|
+| `documento`    | string | sí        | Documento de identidad de cualquier pasajero        |
+| `numero_vuelo` | string | sí        | Número de vuelo (campo `numero` de `/api/vuelos/`)  |
+
+### Respuesta 200
+
+Devuelve la reserva más reciente que coincida (mismo formato expandido del punto 3).
+
+### Respuesta 404 (no encontrado)
 
 ```json
 {

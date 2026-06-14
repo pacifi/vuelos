@@ -1,9 +1,13 @@
 from rest_framework import generics, filters
+from rest_framework.exceptions import NotFound
 from rest_framework.response import Response
 
 from .models import Vuelo, Equipaje, Reserva
-from .serializers import VueloSerializer, EquipajeSerializer, ReservaReadSerializer, ReservaWriteSerializer, \
-    ReservaBuscarSerializer
+from .serializers import (
+    VueloSerializer, EquipajeSerializer,
+    ReservaReadSerializer, ReservaWriteSerializer,
+    ReservaBuscarSerializer,
+)
 
 
 class VueloListView(generics.ListAPIView):
@@ -37,38 +41,10 @@ class ReservaListCreateView(generics.ListCreateAPIView):
         return ReservaReadSerializer
 
 
-class ReservaBuscarView(generics.RetrieveAPIView):
-    serializer_class = ReservaReadSerializer
-
-    def get_object(self):
-        documento = self.request.query_params.get('documento')
-        numero_vuelo = self.request.query_params.get('numero_vuelo')
-
-        reserva = Reserva.objects.filter(
-            vuelo__numero=numero_vuelo,
-            pasajeros__documento=documento
-        ).select_related('vuelo').prefetch_related(
-            'pasajeros__equipaje__equipaje'
-        ).order_by('-creado').first()
-
-
-
-class ReservaBuscarPostView(generics.CreateAPIView):
-    """POST /api/reservas/buscar-post/ con { documento, numero_vuelo } en el body"""
-    serializer_class =  ReservaBuscarSerializer
-
-    def create(self, request, *args, **kwargs):
-        serializer = self.get_serializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-
-        documento = serializer.validated_data['documento']
-        numero_vuelo = serializer.validated_data['numero_vuelo']
-
-        reserva = _buscar_reserva(documento, numero_vuelo)
-
-        return Response(ReservaReadSerializer(reserva).data)
-
 def _buscar_reserva(documento, numero_vuelo):
+    if not documento or not numero_vuelo:
+        raise NotFound(detail="No se encontró la reserva")
+
     reserva = Reserva.objects.filter(
         vuelo__numero=numero_vuelo,
         pasajeros__documento=documento
@@ -80,3 +56,24 @@ def _buscar_reserva(documento, numero_vuelo):
         raise NotFound(detail="No se encontró la reserva")
 
     return reserva
+
+
+class ReservaBuscarView(generics.RetrieveAPIView):
+    serializer_class = ReservaReadSerializer
+
+    def get_object(self):
+        documento = self.request.query_params.get('documento')
+        numero_vuelo = self.request.query_params.get('numero_vuelo')
+        return _buscar_reserva(documento, numero_vuelo)
+
+
+class ReservaBuscarPostView(generics.CreateAPIView):
+    serializer_class = ReservaBuscarSerializer
+
+    def create(self, request, *args, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        documento = serializer.validated_data['documento']
+        numero_vuelo = serializer.validated_data['numero_vuelo']
+        reserva = _buscar_reserva(documento, numero_vuelo)
+        return Response(ReservaReadSerializer(reserva).data)
